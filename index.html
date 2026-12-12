@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MWR Life — Travel Advantage | Интерактивная презентация</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       РЕЖИМ «РЕДАКТИРОВАНИЕ» (ПОСТРОЧНЫЙ СПИСОК СЛАЙДОВ ПО ПОРЯДКУ)
+       ====================================================================== -->
+  <div class="editor-shell" id="editor-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-emblem">MWR</div>
+        <div>
+          <div class="brand-title">MWR Life — Travel Advantage</div>
+          <div class="brand-sub">Веб-презентация с авторасчётом по курсу ЦБ РФ</div>
+        </div>
+      </div>
+
+      <div class="cbr-widget" title="Курс ЦБ РФ округляется до 2 знаков после запятой перед умножением">
+        <span class="cbr-dot" id="cbr-status-dot"></span>
+        <div class="cbr-rates">
+          <span>1 $ = <strong id="cbr-usd-val">78,75 ₽</strong></span>
+          <span>1 € = <strong id="cbr-eur-val">90,88 ₽</strong></span>
+        </div>
+        <span class="cbr-date" id="cbr-date-val">Загрузка курса ЦБ РФ...</span>
+        <button type="button" class="btn-icon-small" id="btn-refresh-cbr" title="Обновить курс ЦБ РФ">↻ Обновить</button>
+      </div>
+
+      <div class="mode-actions">
+        <button type="button" class="btn-mode btn-mode-edit active" id="btn-mode-edit">
+          ✏️ Редактирование
+        </button>
+        <button type="button" class="btn-mode btn-mode-play" id="btn-start-slideshow">
+          ▶ Слайд-шоу (на весь экран)
+        </button>
+      </div>
+    </header>
+
+    <section class="editor-controls">
+      <div class="editor-stats">
+        <span class="stat-pill" id="active-slides-count">Активно слайдов: 42 из 42</span>
+        <span class="editor-hint">Отметьте нужные слайды (например, карточки спикеров #02 и #03) — настройки сохраняются в вашем браузере автоматически.</span>
+      </div>
+
+      <div class="bulk-buttons">
+        <button type="button" class="btn-bulk active" data-filter="all">Все (42)</button>
+        <button type="button" class="btn-bulk" data-filter="visible">Активные</button>
+        <button type="button" class="btn-bulk" data-filter="hidden">Скрытые</button>
+        <button type="button" class="btn-bulk" id="btn-show-all">Показать все</button>
+        <button type="button" class="btn-bulk" id="btn-hide-all">Скрыть все</button>
+        <button type="button" class="btn-bulk" id="btn-reset-default">Сбросить</button>
+      </div>
+    </section>
+
+    <main class="slides-list" id="slides-list"></main>
+  </div>
+
+  <!-- ======================================================================
+       РЕЖИМ «СЛАЙД-ШОУ» (ЧИСТЫЙ ПОЛНОЭКРАННЫЙ РЕЖИМ — ТОЛЬКО ПОЛОСКА ПРОГРЕССА)
+       ====================================================================== -->
+  <div class="slideshow-stage" id="slideshow-stage">
+    <div class="hud-progress" id="hud-progress" style="width: 2.38%;"></div>
+
+    <div class="slide-viewport" id="slide-viewport">
+
+      <!-- СЛАЙД 1 -->
+      <section class="slide" data-slide-id="1" data-title="Как воплотить в жизнь все свои мечты" data-category="Обложка" data-thumb="images/image1.jpg">
+        <img data-src="images/image1.jpg" alt="" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-right">
+          <div>
+            <div class="eyebrow anim-1">MWR Life · Travel Advantage</div>
+            <h1 class="slide-h1 anim-2">Как воплотить в жизнь <span class="gold-text">все свои мечты</span></h1>
+            <p class="lead-text anim-3">Как путешествовать чаще, дешевле или бесплатно — и зарабатывать на этом</p>
+          </div>
+          <div class="portrait-frame anim-3">
+            <img data-src="images/image1.jpg" alt="Путешествия на яхте">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 2 -->
+      <section class="slide" data-slide-id="2" data-title="Спикер: Николаева Тансылу" data-category="Спикер" data-thumb="images/image2.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-left">
+          <div class="portrait-frame anim-1">
+            <img data-src="images/image2.jpg" alt="Николаева Тансылу">
+          </div>
+          <div class="glass-panel gold-border anim-2">
+            <div class="eyebrow">Спикер презентации</div>
+            <h2 class="slide-h2">Николаева <span class="gold-text">Тансылу:</span></h2>
+            <p class="teal-text" style="font-weight:700; margin-bottom:14px; font-size:clamp(16px,1.35vw,21px);">Бизнес-тренер, скриптолог, методолог</p>
+            <ul class="check-list">
+              <li><span class="check-icon">✦</span><span>17 лет в продажах, 10 лет опыта тренером, скриптологом и методологом</span></li>
+              <li><span class="check-icon">✦</span><span>Написала и усовершенствовала скрипты продаж, а также методологию обучения сотрудников для таких компаний, как: Дом.ру, Т-банк (бывший Тинькофф), Just AI, Купер, Тетрика и множество других компаний</span></li>
+              <li><span class="check-icon">✦</span><span>Обучила более 10 000 людей как очно, так и онлайн</span></li>
+              <li><span class="check-icon">✦</span><span>Сотрудничала с Лайк Центром в качестве бизнес-тренера, создала для них несколько обучений и скриптов</span></li>
+              <li><span class="check-icon gold-icon">★</span><span>Заняла 1 место среди всех тренеров (в рейтинге участвовало 134 тренера) — 88% моих учеников заработали свои первые деньги в инфобизнесе</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 3 -->
+      <section class="slide" data-slide-id="3" data-title="Спикер: Хасанова Резеда" data-category="Спикер" data-thumb="images/image62.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-left">
+          <div class="portrait-frame anim-1">
+            <img data-src="images/image62.jpg" alt="Хасанова Резеда">
+          </div>
+          <div class="glass-panel gold-border anim-2">
+            <div class="eyebrow">Спикер презентации</div>
+            <h2 class="slide-h2">Хасанова <span class="gold-text">Резеда:</span></h2>
+            <p class="teal-text" style="font-weight:700; margin-bottom:14px; font-size:clamp(16px,1.35vw,21px);">Наставник (тренер), серебряный амбассадор</p>
+            <ul class="check-list">
+              <li><span class="check-icon">✦</span><span>20 лет опыт работы в продажах и построении сетевого маркетинга</span></li>
+              <li><span class="check-icon">✦</span><span>Лучший наставник менеджеров по продажам в Т-Банке (в том числе, приглашали выступать для сотрудников)</span></li>
+              <li><span class="check-icon">✦</span><span>Создала команду более 3 000 людей в одном из старейших сетевых, вышла на уровень с оборотом в 1 000 000 рублей за 9 месяцев</span></li>
+              <li><span class="check-icon">✦</span><span>Обучалась офлайн у: Брайан Трейси, Боб Дойл и Марси Шимоф (авторы фильма «Секрет»), Джим Рон, Даг Вид, Джон Максвелл, Ицхак Пинтусевич и др.</span></li>
+              <li><span class="check-icon gold-icon">✈</span><span>Посетила более 14 стран, за последний 2025 год была 4 раза в путешествиях</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 4 -->
+      <section class="slide" data-slide-id="4" data-title="9 жизненных приоритетов" data-category="Интерактив" data-thumb="images/image3.jpg">
+        <img data-src="images/image3.jpg" alt="" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div class="eyebrow anim-1">Точка фокуса</div>
+          <h2 class="slide-h2 anim-1">Какие из этих <span class="gold-text">приоритетов</span> больше всего важны для тебя?</h2>
+          <div class="priorities-grid anim-2">
+            <div class="priority-item"><span class="priority-num">1</span><span>Дополнительный доход</span></div>
+            <div class="priority-item"><span class="priority-num">2</span><span>Финансовая свобода</span></div>
+            <div class="priority-item"><span class="priority-num">3</span><span>Стать собственником бизнеса</span></div>
+            <div class="priority-item"><span class="priority-num">4</span><span>Свободное время</span></div>
+            <div class="priority-item"><span class="priority-num">5</span><span>Путешествия</span></div>
+            <div class="priority-item"><span class="priority-num">6</span><span>Саморазвитие</span></div>
+            <div class="priority-item"><span class="priority-num">7</span><span>Помощь другим / близким</span></div>
+            <div class="priority-item"><span class="priority-num">8</span><span>Качественное окружение</span></div>
+            <div class="priority-item"><span class="priority-num">9</span><span>Пассивный доход (пенсия)</span></div>
+          </div>
+          <div class="glass-panel teal-border anim-3" style="text-align:center;">
+            <p style="font-size:clamp(16px,1.4vw,22px); font-weight:600; color:var(--teal);">
+              Ответь себе максимально честно, можешь также поделиться в чате
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 5 (ИСПРАВЛЕНА ПОДПИСЬ: МАРК ТВЕН ВНИЗУ ПОД ЦИТАТОЙ) -->
+      <section class="slide" data-slide-id="5" data-title="Ты когда-нибудь задумывался..." data-category="История" data-thumb="images/image7.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-left">
+          <div class="portrait-frame anim-1">
+            <img data-src="images/image7.jpg" alt="Путешествия">
+          </div>
+          <div>
+            <h2 class="slide-h2 anim-1">Ты когда-нибудь <span class="gold-text">задумывался...</span></h2>
+            <div class="glass-panel anim-2" style="margin-bottom:14px;">
+              <ul class="check-list">
+                <li><span class="check-icon gold-icon">?</span><span>Сколько людей в соцсетях постоянно путешествуют?</span></li>
+                <li><span class="check-icon gold-icon">?</span><span>Откуда у них столько времени и денег на такую жизнь?</span></li>
+              </ul>
+            </div>
+            <div class="glass-panel anim-3" style="margin-bottom:14px; border-color:rgba(251,113,133,0.34);">
+              <ul class="check-list">
+                <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">•</span><span>Ты хочешь путешествовать, но дорого</span></li>
+                <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">•</span><span>Работаешь, но на мечты не хватает</span></li>
+                <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">•</span><span>Смотришь на чужие фото и завидуешь</span></li>
+              </ul>
+            </div>
+            <div class="glass-panel gold-border anim-4">
+              <p style="font-family:var(--font-serif); font-style:italic; font-size:clamp(16px,1.35vw,21px); color:var(--gold-bright);">
+                «Только о двух вещах мы будем жалеть на смертном одре — что мало любили и мало путешествовали»
+              </p>
+              <p style="margin-top:6px; font-weight:700; color:var(--gold); font-size:clamp(14px,1.15vw,17px);">
+                — Марк Твен
+              </p>
+              <p style="margin-top:10px; font-weight:700; color:var(--teal); font-size:clamp(14px,1.15vw,17px);">
+                А где-то в глубине души плачет твоя мечта
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 6 (4 ГАРМОНИЗИРОВАННЫХ ФОТО + ВЕРСТКА В СТИЛЕ ПРЕЗЕНТАЦИИ) -->
+      <section class="slide" data-slide-id="6" data-title="Путешествия — это не роскошь. Это необходимость." data-category="Ценности" data-thumb="images/collage_1.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div class="split-2 anim-1" style="align-items:center;">
+            <div class="collage-grid-2x2">
+              <div class="collage-cell"><img data-src="images/collage_1.jpg" alt="Путешествие 1"></div>
+              <div class="collage-cell"><img data-src="images/collage_2.jpg" alt="Путешествие 2"></div>
+              <div class="collage-cell"><img data-src="images/collage_3.jpg" alt="Путешествие 3"></div>
+              <div class="collage-cell"><img data-src="images/collage_4.jpg" alt="Путешествие 4"></div>
+            </div>
+            <div>
+              <h2 class="slide-h2" style="margin-bottom:6px;">
+                Путешествия — это не роскошь.<br>
+                <span class="gold-text" style="font-style:italic;">Это необходимость.</span>
+              </h2>
+              <div class="wellness-grid-2x2">
+                <div class="wellness-card teal">
+                  <div class="wellness-head teal-text">🧠 МЕНТАЛЬНОЕ ЗДОРОВЬЕ</div>
+                  <div class="wellness-divider"></div>
+                  <div class="wellness-desc">Снижение стресса на 15-45 дней</div>
+                </div>
+                <div class="wellness-card rose">
+                  <div class="wellness-head" style="color:var(--rose);">❤️ ФИЗИЧЕСКОЕ ЗДОРОВЬЕ</div>
+                  <div class="wellness-divider"></div>
+                  <div class="wellness-desc">Риск сердечных болезней –30%</div>
+                </div>
+                <div class="wellness-card gold">
+                  <div class="wellness-head gold-text">📈 ЛИЧНОСТНЫЙ РОСТ</div>
+                  <div class="wellness-divider"></div>
+                  <div class="wellness-desc">Рост креативности и когнитивности</div>
+                </div>
+                <div class="wellness-card sky">
+                  <div class="wellness-head" style="color:#38bdf8;">∞ ДОЛГАЯ ЖИЗНЬ</div>
+                  <div class="wellness-divider"></div>
+                  <div class="wellness-desc">Путешественники живут дольше</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="happiness-banner anim-2">
+            💡 Даже планирование поездки повышает уровень счастья!
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 7 -->
+      <section class="slide" data-slide-id="7" data-title="MWR Life — Travel Advantage: Твой билет в жизнь мечты" data-category="О клубе" data-thumb="images/image1.jpg">
+        <img data-src="images/image1.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-right">
+          <div>
+            <div class="eyebrow anim-1">MWR Life — Travel Advantage</div>
+            <h1 class="slide-h1 anim-2">Твой билет в <span class="gold-text">жизнь мечты</span></h1>
+            <p class="lead-text anim-3">Как путешествовать чаще, дешевле или бесплатно — и зарабатывать на этом</p>
+            <div class="metrics-row anim-4">
+              <div class="metric-box">
+                <div class="metric-val">150+</div>
+                <div class="metric-lbl">стран</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val">700 000+</div>
+                <div class="metric-lbl">резидентов</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val teal-text">VIP</div>
+                <div class="metric-lbl">Закрытый клуб</div>
+              </div>
+            </div>
+          </div>
+          <div class="portrait-frame anim-3">
+            <img data-src="images/image1.jpg" alt="MWR Life">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 8 -->
+      <section class="slide" data-slide-id="8" data-title="Сегодня мы поговорим" data-category="Программа" data-thumb="images/image8.jpg">
+        <img data-src="images/image8.jpg" alt="" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner" style="max-width:1120px;">
+          <div class="eyebrow anim-1">План встречи</div>
+          <h2 class="slide-h1 anim-1">Сегодня мы <span class="gold-text">поговорим:</span></h2>
+          <div class="glass-panel gold-border anim-2">
+            <ul class="check-list" style="gap:20px;">
+              <li><span class="check-icon gold-icon">1</span><span style="font-size:clamp(18px,1.55vw,25px); font-weight:600;">Как путешествовать чаще, дешевле или даже бесплатно</span></li>
+              <li><span class="check-icon gold-icon">2</span><span style="font-size:clamp(18px,1.55vw,25px); font-weight:600;">Как зарабатывать онлайн на путешествиях</span></li>
+              <li><span class="check-icon gold-icon">3</span><span style="font-size:clamp(18px,1.55vw,25px); font-weight:600;">Об умных путешествиях, узнаем что это такое</span></li>
+              <li><span class="check-icon gold-icon">4</span><span style="font-size:clamp(18px,1.55vw,25px); font-weight:600;">Как стать свободным и окружить себя успешными людьми</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 9 -->
+      <section class="slide" data-slide-id="9" data-title="О компании MWR Life — Travel Advantage" data-category="О компании" data-thumb="images/image6.jpg">
+        <img data-src="images/image6.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-right">
+          <div>
+            <div class="eyebrow anim-1">Официальный туроператор</div>
+            <h2 class="slide-h2 anim-1">MWR Life — <span class="gold-text">Travel Advantage</span></h2>
+            <p class="lead-text anim-2" style="margin-bottom:16px;">Закрытый клуб умных путешествий, официальный туроператор</p>
+            <div class="priorities-grid anim-2" style="grid-template-columns:repeat(2,1fr);">
+              <div class="glass-panel" style="padding:16px;">
+                <div class="gold-text" style="font-weight:800; font-size:22px;">Основан 2013</div>
+                <div style="font-size:15px; color:var(--text-muted);">150+ стран · 5 континентов</div>
+              </div>
+              <div class="glass-panel" style="padding:16px;">
+                <div class="teal-text" style="font-weight:800; font-size:22px;">700 000+ резидентов</div>
+                <div style="font-size:15px; color:var(--text-muted);">и растём · Вход только по приглашению</div>
+              </div>
+            </div>
+            <div class="glass-panel gold-border anim-3" style="margin-top:12px;">
+              <div style="font-weight:700; color:var(--gold); margin-bottom:4px; font-size:16px;">Офисы по всему миру:</div>
+              <div style="font-size:17px;">Гонконг, США, Франция, Великобритания, ОАЭ</div>
+              <div style="margin-top:10px; font-weight:700; color:var(--teal); font-size:17px;">Быть у истоков глобального бизнеса — это большая ценность</div>
+            </div>
+          </div>
+          <div class="portrait-frame anim-3">
+            <img data-src="images/image5.jpg" alt="Абу-Даби">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 10 (12 СЕРВИСОВ В НАШЕМ СТИЛЕ БЕЗ ФОНА АЭРОПОРТА) -->
+      <section class="slide" data-slide-id="10" data-title="Всё для путешествий — в одном месте (12 сервисов)" data-category="Платформа" data-thumb="images/image10.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div style="text-align:center;" class="anim-1">
+            <h2 class="slide-h2" style="margin-bottom:4px;">Всё для путешествий — в одном месте</h2>
+            <p class="gold-text" style="font-family:var(--font-serif); font-style:italic; font-size:clamp(19px,1.9vw,28px);">
+              12 сервисов на одной платформе
+            </p>
+          </div>
+
+          <div class="services-grid-12 anim-2">
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+              <div class="service-name">АВИАБИЛЕТЫ</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>
+              <div class="service-name">ОТЕЛИ</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z"/></svg>
+              <div class="service-name">КРУИЗЫ</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M22 10V6a2 2 0 0 0-2-2H4c-1.1 0-1.99.89-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/></svg>
+              <div class="service-name">АТТРАКЦИОНЫ</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+              <div class="service-name">АРЕНДА АВТО</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></svg>
+              <div class="service-name">ТРАНСФЕРЫ</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+              <div class="service-name">КОНЦЕРТЫ</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5.5-2.5l7.51-3.49L17.5 6.5 9.99 9.99 6.5 17.5zm5.5-6.6c.61 0 1.1.49 1.1 1.1s-.49 1.1-1.1 1.1-1.1-.49-1.1-1.1.49-1.1 1.1-1.1z"/></svg>
+              <div class="service-name">LIFE EXPERIENCES</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg>
+              <div class="service-name">LIFESTYLE MALL</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
+              <div class="service-name">ГОРЯЩИЕ ТУРЫ</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17 11c.34 0 .67.04 1 .09V6.27L10.5 3 3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82.55-.13 1.08-.32 1.6-.55-.69-.98-1.1-2.17-1.1-3.45 0-3.31 2.69-6 6-6z"/></svg>
+              <div class="service-name">КЛУБНЫЕ ОТЕЛИ</div>
+            </div>
+            <div class="service-tile">
+              <svg class="service-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 9V7c0-1.1-.9-2-2-2h-3c0-1.66-1.34-3-3-3S9 3.34 9 5H6c-1.1 0-2 .9-2 2v2c-1.66 0-3 1.34-3 3s1.34 3 3 3v4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-4c1.66 0 3-1.34 3-3s-1.34-3-3-3zM7.5 11.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5S9.83 13 9 13s-1.5-.67-1.5-1.5zM16 17H8v-2h8v2zm-1-4c-.83 0-1.5-.67-1.5-1.5S14.17 10 15 10s1.5.67 1.5 1.5S15.83 13 15 13z"/></svg>
+              <div class="service-name">ИИ-ТУРАГЕНТ</div>
+            </div>
+          </div>
+
+          <div class="services-bottom-pills anim-3">
+            <div class="glow-pill teal">🤖 ИИ-турагент — тур за 1 минуту</div>
+            <div class="glow-pill gold">🏆 Life Experiences — скидки до 70%</div>
+            <div class="glow-pill amber">💰 Кэшбэк + Баллы на поездки</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 11 -->
+      <section class="slide" data-slide-id="11" data-title="Живи в 5★ отеле по цене 3★" data-category="Преимущество" data-thumb="images/image10.jpg">
+        <img data-src="images/image10.jpg" alt="" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner" style="max-width:1080px;">
+          <div class="eyebrow anim-1">А что если...</div>
+          <h1 class="slide-h1 anim-2">Ты можешь жить в <span class="gold-text">5★ отеле</span> по цене <span class="teal-text">3★?</span></h1>
+          <div class="glass-panel gold-border anim-3" style="margin-bottom:20px;">
+            <p style="font-size:clamp(18px,1.6vw,25px); line-height:1.55;">
+              <strong>Пример:</strong> Летишь на Мальдивы на 7 дней.<br>
+              А с нашим клубом — тот же отель, тот же бюджет, но <span class="gold-text" style="font-weight:800;">12–14 дней. Без доплаты</span>
+            </p>
+          </div>
+          <div class="glass-panel teal-border anim-4" style="width:fit-content;">
+            <p style="font-size:clamp(16px,1.4vw,22px); font-weight:700; color:var(--teal);">
+              Переплачивают только те, кто не знает о Travel Advantage 🧳
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 12 (ИСПРАВЛЕНА СУММА BOOKING: 1805$ + 474$ = 2279$ ПО КУРСУ ЦБ РФ) -->
+      <section class="slide" data-slide-id="12" data-title="5* отдых в Арабских Эмиратах за 6 ночей" data-category="Кейс / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image12.jpg">
+        <img data-src="images/image12.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div class="shot-box anim-1" style="margin-bottom:14px;">
+            <img data-src="images/image11.png" alt="Travel Advantage Al Habtoor Palace $1706">
+          </div>
+          <div class="split-2 anim-2">
+            <div class="shot-box">
+              <img data-src="images/image13.jpg" alt="Booking.com Al Habtoor Palace $1805 + $474">
+            </div>
+            <div class="glass-panel gold-border">
+              <h2 class="slide-h2" style="font-size:clamp(20px,2.1vw,32px);">5* отдых в Арабских Эмиратах за 6 ночей</h2>
+              <ul class="check-list">
+                <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">•</span><span>На Booking.com <strong>2 279$ = <span data-calc="usd" data-amount="2279">188 678 ₽</span></strong> с учетом налога ($1 805 + $474)</span></li>
+                <li><span class="check-icon gold-icon">✓</span><span>В нашем Travel ADVANTAGE <strong>1 706$ = <span class="gold-text" data-calc="usd" data-amount="1706">141 240 ₽</span></strong> (экономия <span class="emerald-text" data-calc="diff-usd-usd" data-usd-high="2279" data-usd-low="1706">47 438 ₽</span>)</span></li>
+                <li><span class="check-icon">★</span><span>При покупке через нашу платформу возвращается кэшбэк 1 804 travel credits = 18,04$ = <strong class="teal-text" data-calc="usd" data-amount="18.04">1 494 ₽</strong> (итоговая экономия <strong class="gold-text" data-calc="total-save-usd-usd-cb" data-usd-high="2279" data-usd-low="1706" data-cb="18.04">48 932 ₽</strong>)</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footnote-bar anim-3" data-rate-note="usd">
+            *Все расчеты по актуальному курсу ЦБ РФ: 1$ = 78,75₽
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 13 -->
+      <section class="slide" data-slide-id="13" data-title="Вьетнам: 355$ проживание на двоих целый месяц" data-category="Кейс / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image14.jpg">
+        <img data-src="images/image14.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div class="ta-vector-card anim-1">
+            <div class="ta-card-photo">
+              <img data-src="images/image14.jpg" alt="SPOT ON 806 Net Viet Homestay">
+              <div class="ta-save-ribbon">Сохранить 13%</div>
+            </div>
+            <div class="ta-card-mid">
+              <div>
+                <div class="ta-hotel-name">SPOT ON 806 Net Viet Homestay</div>
+                <div class="ta-hotel-loc">Da Nang City Center, Danang, Vietnam · <span style="color:#0284c7; font-weight:600;">📍 Карта</span></div>
+                <div class="ta-stars">★★☆☆☆</div>
+                <div class="ta-share-pill">↗ Поделиться сделкой</div>
+              </div>
+              <div class="ta-rating-row">
+                <div class="ta-score-circle">8.4</div>
+                <div>
+                  <div style="font-weight:700; color:#4d7c0f; font-size:15px;">Хорошо</div>
+                  <div style="font-size:12px; color:#64748b;">▲28 ▼0 · Click to feelter</div>
+                </div>
+              </div>
+            </div>
+            <div class="ta-card-right">
+              <div class="ta-credits-badge">ПОЛУЧИТЬ 378 ТУРИСТИЧЕСКИХ КРЕДИТОВ</div>
+              <div>
+                <div class="ta-price-line"><span>Регулярная Цена</span><span>$407</span></div>
+                <div class="ta-price-line savings"><span>Экономия участника</span><span>$52</span></div>
+                <div class="ta-total-row">
+                  <span style="font-size:12.5px; color:#64748b;">Всего с налогом</span>
+                  <span class="ta-total-val">$355</span>
+                </div>
+              </div>
+              <div class="ta-select-btn">ВЫБРАТЬ НОМЕР</div>
+            </div>
+          </div>
+
+          <div class="amenities-grid anim-2">
+            <div class="amenity-pill highlight">355$ = <span data-calc="usd" data-amount="355">27 956 ₽</span> проживание на двоих целый месяц</div>
+            <div class="amenity-pill">Полноэкранный телевизор в номере</div>
+            <div class="amenity-pill">Центр города, пляж в 5 минутах езды</div>
+            <div class="amenity-pill">Бесплатный Wi-Fi</div>
+            <div class="amenity-pill">Бесплатная парковка</div>
+            <div class="amenity-pill">Ежедневная бесплатная уборка</div>
+            <div class="amenity-pill">Кондиционер</div>
+            <div class="amenity-pill">Круглосуточная охрана</div>
+            <div class="amenity-pill">Можно с питомцами</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 14 -->
+      <section class="slide" data-slide-id="14" data-title="Вьетнам: 1 ночь за 5$ vs Хостелы в РФ" data-category="Кейс / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image17.jpg">
+        <img data-src="images/image17.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-2">
+          <div style="display:flex; flex-direction:column; gap:14px;" class="anim-1">
+            <div class="shot-box">
+              <img data-src="images/image16.png" alt="Hanoi Evergreen Hotel $8">
+            </div>
+            <div class="shot-box">
+              <img data-src="images/image18.png" alt="Deluxe Dormitory Mixed Dorm">
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px;" class="anim-2">
+            <div class="glass-panel gold-border">
+              <div class="eyebrow">Travel Advantage</div>
+              <h3 style="font-size:clamp(19px,1.7vw,27px); line-height:1.42;">
+                Цена 1 ночи в столице Вьетнама с учетом баллов лояльности <span class="gold-text" style="font-weight:800;">5$ = <span data-calc="usd" data-amount="5">394 ₽</span></span>
+              </h3>
+            </div>
+            <div class="glass-panel">
+              <div style="font-weight:700; color:var(--rose); margin-bottom:10px; font-size:16px;">Хостелы · Хостел в Екатеринбурге (1 020 руб.):</div>
+              <div class="shot-box">
+                <img data-src="images/image19.png" alt="Хостел в Екатеринбурге 1020 руб.">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 15 -->
+      <section class="slide" data-slide-id="15" data-title="Горячие и Трендовые предложения" data-category="Платформа" data-thumb="images/image20.jpg">
+        <img data-src="images/image17.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner" style="align-items:center;">
+          <div class="shot-box anim-1" style="max-height:90vh; max-width:92vw;">
+            <img data-src="images/image20.jpg" alt="Горячие и Трендовые" style="max-height:88vh; width:auto;">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 16 (ВЫРОВНЕНЫ ДВА НИЖНИХ БЛОКА ПО ВЫСОТЕ БЕЗ БЕЛЫХ РАМОК) -->
+      <section class="slide" data-slide-id="16" data-title="Реальные кейсы — реальная экономия" data-category="Кейс / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image21.jpg">
+        <img data-src="images/image21.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div class="eyebrow anim-1">Сравнение цен</div>
+          <h2 class="slide-h2 anim-1">Реальные кейсы — <span class="gold-text">реальная экономия</span></h2>
+          <table class="lux-table anim-2" style="margin-bottom:18px;">
+            <thead>
+              <tr>
+                <th>Направление (на 2 взрослых)</th>
+                <th>Цена в Booking</th>
+                <th>Цена в Travel Advantage</th>
+                <th>Экономия</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Абу-Даби 5* (4 ночи)</strong></td>
+                <td>3 000$ = <strong data-calc="usd" data-amount="3000">248 370 ₽</strong></td>
+                <td>1 648$ = <strong class="teal-text" data-calc="usd" data-amount="1648">136 438 ₽</strong></td>
+                <td>1 352$ = <strong class="gold-text" data-calc="diff-usd-usd" data-usd-high="3000" data-usd-low="1648">111 932 ₽</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Тунис 5* (7 ночей)</strong></td>
+                <td>1 396$ = <strong data-calc="usd" data-amount="1396">115 575 ₽</strong></td>
+                <td>679$ = <strong class="teal-text" data-calc="usd" data-amount="679">56 214 ₽</strong></td>
+                <td>717$ = <strong class="gold-text" data-calc="diff-usd-usd" data-usd-high="1396" data-usd-low="679">59 361 ₽</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="equal-pair anim-3">
+            <div class="shot-box"><img data-src="images/image22.png" alt="Member Best Price Guarantee"></div>
+            <div class="shot-box"><img data-src="images/image23.jpg" alt="Путешествие с MWR Life"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 17 (БЕЗ БЕЛЫХ РАМОК ВОКРУГ СКРИНШОТОВ) -->
+      <section class="slide" data-slide-id="17" data-title="Круиз по Средиземному морю (MSC Magnifica)" data-category="Кейс / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image24.jpg">
+        <img data-src="images/image24.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div class="split-2 anim-1" style="margin-bottom:14px;">
+            <div class="shot-box">
+              <img data-src="images/image26.png" alt="MSC Magnifica 1326€">
+            </div>
+            <div class="glass-panel gold-border">
+              <h2 class="slide-h2" style="font-size:clamp(20px,2.1vw,30px);">Круиз по Средиземному морю</h2>
+              <ul class="check-list">
+                <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">•</span><span>На официальном сайте круизной линии <strong>1 326€ = <span data-calc="eur" data-amount="1326">120 507 ₽</span></strong></span></li>
+                <li><span class="check-icon gold-icon">✓</span><span>В нашем Travel ADVANTAGE <strong>722.79$ = <span class="gold-text" data-calc="usd" data-amount="722.79">56 920 ₽</span></strong></span></li>
+                <li><span class="check-icon">★</span><span>Экономия при покупке круиза через нашу платформу <strong class="emerald-text" data-calc="diff-eur-usd" data-eur="1326" data-usd="722.79">63 587 ₽</strong></span></li>
+                <li><span class="check-icon">✦</span><span>Также при покупке через нашу платформу напитки, бесплатный вай-фай включены в стоимость</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="shot-box anim-2">
+            <img data-src="images/image25.png" alt="Travel Advantage Cruise 722.79$">
+          </div>
+          <div class="footnote-bar anim-3" data-rate-note="eur-usd">
+            *Все расчеты по актуальному курсу ЦБ РФ: 1€ = 90,88₽, 1$ = 78,75₽
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 18 -->
+      <section class="slide" data-slide-id="18" data-title="Круиз: Барселона — Марсель — Генуя — Рим — Мальта" data-category="Кейс / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image29.jpg">
+        <img data-src="images/image24.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-2">
+          <div class="shot-box anim-1">
+            <img data-src="images/image29.jpg" alt="Отзыв о круизе 8 дней 7 ночей">
+          </div>
+          <div class="glass-panel gold-border anim-2">
+            <div class="eyebrow">Реальный отзыв партнёра</div>
+            <h2 class="slide-h2" style="font-size:clamp(20px,2.1vw,30px);">Круиз по Средиземному морю</h2>
+            <ul class="check-list">
+              <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">•</span><span>На официальном сайте круизной линии <strong>1 198€ = <span data-calc="eur" data-amount="1198">108 874 ₽</span></strong></span></li>
+              <li><span class="check-icon gold-icon">✓</span><span>В нашем Travel ADVANTAGE <strong>808$ = <span class="gold-text" data-calc="usd" data-amount="808">63 630 ₽</span></strong> (экономия <span class="emerald-text" data-calc="diff-eur-usd" data-eur="1198" data-usd="808">45 244 ₽</span>)</span></li>
+              <li><span class="check-icon">★</span><span>Экономия при покупке круиза через нашу платформу <strong class="emerald-text" data-calc="diff-eur-usd" data-eur="1198" data-usd="808">45 244 ₽</strong></span></li>
+              <li><span class="check-icon">✦</span><span>Также при покупке через нашу платформу напитки, бесплатный вай-фай включены в стоимость</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 19 -->
+      <section class="slide" data-slide-id="19" data-title="Люксовые часы от Lamborghini (Lifestyle Mall)" data-category="Кейс / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image31.jpg">
+        <img data-src="images/image27.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-2">
+          <div style="display:flex; flex-direction:column; gap:14px;" class="anim-1">
+            <div class="shot-box">
+              <img data-src="images/image28.png" alt="CDEK Shopping Часы Lamborghini 2 429 $">
+            </div>
+            <div class="glass-panel gold-border">
+              <h2 class="slide-h2" style="font-size:clamp(19px,1.9vw,27px);">Люксовые часы от Lamborghini</h2>
+              <ul class="check-list">
+                <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">•</span><span>В обычном магазине <strong>2 429$ = <span data-calc="usd" data-amount="2429">201 097 ₽</span></strong> (без учета суммы доставки!)</span></li>
+                <li><span class="check-icon gold-icon">✓</span><span>В нашем LIFESTYLE MALL <strong>1 599$ = <span class="gold-text" data-calc="usd" data-amount="1599">132 381 ₽</span></strong> (экономия <span class="emerald-text" data-calc="diff-usd-usd" data-usd-high="2429" data-usd-low="1599">68 716 ₽</span>)</span></li>
+                <li><span class="check-icon gold-icon">✓</span><span>Цена с использованием бонусов <strong>923$ = <span class="gold-text" data-calc="usd" data-amount="923">76 415 ₽</span></strong> (экономия <span class="emerald-text" data-calc="diff-usd-usd" data-usd-high="2429" data-usd-low="923">124 682 ₽</span>)</span></li>
+                <li><span class="check-icon">★</span><span>При покупке через нашу платформу возвращается кэшбэк 7 995 travel credits = 79,95$ = <strong class="teal-text" data-calc="usd" data-amount="79.95">6 619 ₽</strong> (итоговая экономия <strong class="gold-text" data-calc="total-save-usd-usd-cb" data-usd-high="2429" data-usd-low="923" data-cb="79.95">131 301 ₽</strong>)</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="shot-box anim-2">
+            <img data-src="images/image31.jpg" alt="Lifestyle Mall Lamborghini $1599">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 20 -->
+      <section class="slide" data-slide-id="20" data-title="Life Experience — Путешествия, которые меняют жизнь" data-category="Кейс / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image30.jpg">
+        <img data-src="images/image30.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-right">
+          <div>
+            <div class="eyebrow anim-1">Эксклюзивные клубные туры</div>
+            <h2 class="slide-h2 anim-1">Life <span class="gold-text">Experience</span></h2>
+            <p class="lead-text anim-1" style="margin-bottom:12px;">Путешествия, которые меняют жизнь</p>
+            <div class="amenities-grid anim-2" style="grid-template-columns:repeat(5,1fr); margin-bottom:14px;">
+              <div class="amenity-pill" style="padding:9px 6px; font-size:13px;">🏨 Отель + завтраки</div>
+              <div class="amenity-pill" style="padding:9px 6px; font-size:13px;">🚐 Трансфер из аэропорта</div>
+              <div class="amenity-pill" style="padding:9px 6px; font-size:13px;">🎓 Трансформационные тренинги</div>
+              <div class="amenity-pill" style="padding:9px 6px; font-size:13px;">🤝 Лучший нетворкинг</div>
+              <div class="amenity-pill" style="padding:9px 6px; font-size:13px;">✨ Незабываемые эмоции</div>
+            </div>
+            <table class="lux-table anim-3">
+              <thead>
+                <tr>
+                  <th>Направление</th>
+                  <th>Что включено</th>
+                  <th>Цена</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>🇬🇪 Тбилиси, 4 дня</td>
+                  <td>Спа-отель, серные бани, тренинг, хинкали</td>
+                  <td>159$ = <strong class="gold-text" data-calc="usd" data-amount="159">12 521 ₽</strong></td>
+                </tr>
+                <tr>
+                  <td>🇦🇪 Дубай, 4 дня</td>
+                  <td>Яхты, тренинг, джипы в пустыне, ужин с бедуинами</td>
+                  <td>249$ = <strong class="gold-text" data-calc="usd" data-amount="249">19 609 ₽</strong></td>
+                </tr>
+                <tr>
+                  <td>🇮🇸 Рейкьявик, 4 дня</td>
+                  <td>Отель + тренинг</td>
+                  <td><strong class="teal-text">$0*</strong></td>
+                </tr>
+                <tr>
+                  <td>🇺🇸 Лас-Вегас</td>
+                  <td>Полный пакет</td>
+                  <td>499$ = <strong class="gold-text" data-calc="usd" data-amount="499">39 296 ₽</strong></td>
+                </tr>
+                <tr>
+                  <td>🇹🇭 Пхукет</td>
+                  <td>Полный пакет</td>
+                  <td><strong class="teal-text">$0*</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="footnote-bar anim-3">*с использованием баллов лояльности - полностью бесплатно</div>
+          </div>
+          <div class="portrait-frame anim-3">
+            <img data-src="images/image34.jpg" alt="Life Experience">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 21 (ИСПРАВЛЕН ПОРЯДОК СЛОЁВ: ФОН ИСЛАНДИЯ, ВПЕРЕДИ ТЕЛЕФОН + БЕСПЛАТНЫЙ ЧЕК) -->
+      <section class="slide" data-slide-id="21" data-title="5* отдых в Исландии (Reykjavik Life Experience)" data-category="Кейс / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image33.jpg">
+        <img data-src="images/image33.jpg" alt="Пейзаж Исландии" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-right">
+          <div class="shot-box anim-1" style="background:#ffffff;">
+            <img data-src="images/image35.png" alt="Скриншот телефона и бронирования Reykjavik Life Experience $0.00">
+          </div>
+          <div class="glass-panel gold-border anim-2">
+            <div class="eyebrow">LIFE EXPERIENCES · ИСЛАНДИЯ</div>
+            <h2 class="slide-h2">5* отдых в <span class="gold-text">Исландии</span></h2>
+            <ul class="check-list" style="margin-top:14px;">
+              <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">•</span><span>На Booking.com (Fosshotel Reykjavík) <strong>1 049$ = <span data-calc="usd" data-amount="1049">86 847 ₽</span></strong> с учетом налога</span></li>
+              <li><span class="check-icon gold-icon">✓</span><span>В нашем Travel ADVANTAGE <strong>499$ = <span class="gold-text" data-calc="usd" data-amount="499">41 312 ₽</span></strong> (экономия <strong class="emerald-text" data-calc="diff-usd-usd" data-usd-high="1049" data-usd-low="499">45 535 ₽</strong>)</span></li>
+              <li><span class="check-icon">★</span><span>При покупке через нашу платформу списаны накопленные баллы лояльности (<strong>−200$</strong>) и подарочный купон/ваучер за достижение статуса Платина (<strong>−299$</strong>) — итоговая стоимость поездки составила <strong class="teal-text">0$ (полностью бесплатно!)</strong></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 22 -->
+      <section class="slide" data-slide-id="22" data-title="Твой личный AI-ассистент по путешествиям" data-category="Технологии" data-thumb="images/image38.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-right">
+          <div>
+            <div class="eyebrow anim-1">AI Trip Planner</div>
+            <h2 class="slide-h2 anim-1">Твой личный <span class="gold-text">AI-ассистент</span> по путешествиям</h2>
+            <p class="teal-text anim-2" style="font-weight:700; margin-bottom:14px; font-size:20px;">Как работает</p>
+            <div style="display:flex; flex-direction:column; gap:14px;" class="anim-2">
+              <div class="glass-panel" style="padding:16px 20px; font-size:clamp(15px,1.3vw,19px);">
+                <strong class="gold-text">1 · 💬 Скажи:</strong> куда, с кем, что хочешь увидеть, какой бюджет
+              </div>
+              <div class="glass-panel" style="padding:16px 20px; font-size:clamp(15px,1.3vw,19px);">
+                <strong class="gold-text">2 · ⚡ За 30 секунд:</strong> готовая авторская программа
+              </div>
+              <div class="glass-panel" style="padding:16px 20px; font-size:clamp(15px,1.3vw,19px);">
+                <strong class="gold-text">3 · 🏨 Всё в одном месте:</strong> отели + экскурсии + аттракционы + билеты
+              </div>
+            </div>
+            <div class="metrics-row anim-3" style="grid-template-columns:repeat(2,1fr); margin-top:16px;">
+              <div class="metric-box" style="padding:14px;">
+                <div class="metric-val" style="font-size:20px;">Поддержка</div>
+                <div class="metric-lbl">24/7 живая поддержка</div>
+              </div>
+              <div class="metric-box" style="padding:14px;">
+                <div class="metric-val teal-text" style="font-size:20px;">Страховка</div>
+                <div class="metric-lbl">eSIM для путешествий</div>
+              </div>
+            </div>
+          </div>
+          <div class="portrait-frame anim-3">
+            <img data-src="images/image38.jpg" alt="Путешествия">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 23 -->
+      <section class="slide" data-slide-id="23" data-title="Упражнение: Воспоминание о будущем" data-category="Практика" data-thumb="images/image37.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-left">
+          <div class="portrait-frame anim-1">
+            <img data-src="images/image37.jpg" alt="Воспоминание о будущем">
+          </div>
+          <div>
+            <div class="eyebrow anim-1">Упражнение</div>
+            <h2 class="slide-h2 anim-1">Воспоминание <span class="gold-text">о будущем</span></h2>
+            <p class="teal-text anim-2" style="font-weight:700; margin-bottom:14px; font-size:20px;">Представь прямо сейчас:</p>
+            <div class="glass-panel anim-2" style="margin-bottom:16px;">
+              <ul class="check-list">
+                <li><span class="check-icon gold-icon">✦</span><span>Как бы ты прожил следующий год, если бы у тебя был миллион долларов на счету?</span></li>
+                <li><span class="check-icon gold-icon">✦</span><span>Что тебя по-настоящему радует?</span></li>
+                <li><span class="check-icon gold-icon">✦</span><span>Что для тебя действительно важно?</span></li>
+              </ul>
+            </div>
+            <div class="glass-panel gold-border anim-3">
+              <p style="font-family:var(--font-serif); font-style:italic; font-size:clamp(17px,1.5vw,24px); color:var(--gold-bright);">
+                «Не важно, сколько дней в твоей жизни — важно, сколько жизни в твоих днях»
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 24 (ПЕРЕВЁРСТАН В НАШ СТИЛЬ: IATA, ETOA, ATOUT FRANCE) -->
+      <section class="slide" data-slide-id="24" data-title="Надёжность мирового уровня — Международные лицензии и членство" data-category="Надёжность" data-thumb="images/image40.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div style="text-align:center;" class="anim-1">
+            <div class="eyebrow" style="margin:0 auto 12px;">Международная аккредитация</div>
+            <h2 class="slide-h2" style="margin-bottom:4px;">Надёжность мирового уровня</h2>
+            <p class="gold-text" style="font-family:var(--font-serif); font-style:italic; font-size:clamp(19px,1.9vw,28px);">
+              Международные лицензии и членство
+            </p>
+          </div>
+
+          <div class="org-grid-3 anim-2">
+            <div class="org-card">
+              <div>
+                <div class="org-logo-title">🌐 IATA</div>
+                <div class="org-big-num">~360</div>
+                <div class="org-sub">авиакомпаний-партнёров</div>
+                <div class="org-detail">80%+ мирового авиатрафика</div>
+              </div>
+              <div class="org-footer-strip">✔ Travel Advantage — партнёр IATA</div>
+            </div>
+
+            <div class="org-card">
+              <div>
+                <div class="org-logo-title">🏛️ ETOA</div>
+                <div class="org-big-num">1,100+</div>
+                <div class="org-sub">компаний-членов</div>
+                <div class="org-detail">Европейская ассоциация туроператоров</div>
+              </div>
+              <div class="org-footer-strip">✔ Travel Advantage — член ETOA</div>
+            </div>
+
+            <div class="org-card">
+              <div>
+                <div class="org-logo-title">🇫🇷 ATOUT FRANCE</div>
+                <div class="org-big-num">1,200+</div>
+                <div class="org-sub">партнёров по всему миру</div>
+                <div class="org-detail">Официальное агентство туризма Франции</div>
+              </div>
+              <div class="org-footer-strip">✔ Travel Advantage — член Atout France</div>
+            </div>
+          </div>
+
+          <div class="glass-panel teal-border anim-3" style="text-align:center; padding:14px 20px;">
+            <p style="font-family:var(--font-serif); font-style:italic; font-size:clamp(16px,1.4vw,22px); color:var(--teal);">
+              Три международные организации · Один надёжный партнёр
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 25 (СБАЛАНСИРОВАННЫЕ ПРОПОРЦИИ КОЛОНОК, БЕЗ БЕЛЫХ РАМОК) -->
+      <section class="slide" data-slide-id="25" data-title="Лицензия IATA TIDS" data-category="Надёжность" data-thumb="images/image40.jpg">
+        <img data-src="images/image40.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner balanced-2col">
+          <div style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;" class="anim-1">
+            <div>
+              <div class="eyebrow">ЛИЦЕНЗИЯ · IATA TIDS</div>
+              <h2 class="slide-h2">Программа глобальной <span class="gold-text">идентификации</span></h2>
+              <div class="glass-panel">
+                <ul class="check-list">
+                  <li><span class="check-icon">✓</span><span>Помогает туристическим агентствам получить международное признание</span></li>
+                  <li><span class="check-icon">✓</span><span>Позволяют работать напрямую с отелями, круизными операторами, авиакомпаниями и оптовыми поставщиками по всему миру</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="shot-box">
+              <img data-src="images/image42.png" alt="IATA TIDS Numeric Code 96135303">
+            </div>
+          </div>
+          <div class="glass-panel gold-border anim-2" style="display:flex; flex-direction:column; justify-content:center;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+              <img data-src="images/image41.png" alt="IATA" style="width:58px; height:58px; border-radius:50%;">
+              <div style="font-weight:800; font-size:clamp(17px,1.45vw,22px); color:var(--gold);">Преимущества аккредитации IATA</div>
+            </div>
+            <ul class="check-list">
+              <li><span class="check-icon gold-icon">1</span><span><strong>Узнаваемость и доверие:</strong> Партнёры (авиакомпании, отели, поставщики) видят, что вы зарегистрированы в системе IATA. Многие компании прямо спрашивают: «У вас есть IATA/TIDS?» прежде, чем заключить контракты</span></li>
+              <li><span class="check-icon gold-icon">2</span><span><strong>Доступ к специальным тарифам:</strong> Авиакомпании и поставщики (отели, круизные лайнеры и т.д.) дают агентские или нетто-тарифы = тарифы с особыми условиями, скидками</span></li>
+              <li><span class="check-icon gold-icon">3</span><span><strong>Работа с глобальными системами бронирования GDS:</strong> Amadeus (европейский лидер), Sabre (американский гигант), Travelport (Galileo / Worldspan)</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 26 (СБАЛАНСИРОВАННЫЕ ПРОПОРЦИИ КОЛОНОК, БЕЗ БЕЛЫХ РАМОК) -->
+      <section class="slide" data-slide-id="26" data-title="Официальная регистрация и банковский MCC-код" data-category="Надёжность" data-thumb="images/image43.png">
+        <img data-src="images/image40.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner balanced-2col">
+          <div style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;" class="anim-1">
+            <div>
+              <div class="eyebrow">РЕГИСТРАЦИЯ</div>
+              <div class="glass-panel teal-border" style="font-weight:600; font-size:clamp(13px,1.1vw,16px); line-height:1.55;">
+                <div>Fla. Seller of Travel Ref. No. ST41125</div>
+                <div>California Туристическая компания #: 2135175-50</div>
+                <div>Registo Nacional de Turismo de Portugal</div>
+                <div>NIF: 516386034 · Registo: 9927</div>
+                <div>Allianz Responsabilidade Civil N°206314972</div>
+                <div>ATOUT FRANCE - Libre Prestations de Service - IM099230001</div>
+                <div class="gold-text" style="font-weight:800; margin-top:4px;">IATA TIDS Numeric Code: 96135303</div>
+              </div>
+            </div>
+            <div class="shot-box" style="max-height:38vh;">
+              <img data-src="images/image44.jpg" alt="MCC код Турагентства в банке" style="object-fit:cover; max-height:38vh;">
+            </div>
+          </div>
+          <div class="glass-panel gold-border anim-2" style="display:flex; flex-direction:column; justify-content:center;">
+            <ul class="check-list">
+              <li><span class="check-icon gold-icon">1</span><span><strong>Fla. Seller of Travel / California Seller of Travel:</strong> Это номера регистрации как продавца путешествий во Флориде и Калифорнии. В этих штатах требуется такая регистрация для агентов/продавцов, которые предлагают туристические услуги напрямую потребителям.</span></li>
+              <li><span class="check-icon gold-icon">2</span><span><strong>Registo Nacional de Turismo de Portugal:</strong> Указывают, что зарегистрированы в Национальном реестре туризма Португалии и имеют NIF (налоговый номер)</span></li>
+              <li><span class="check-icon gold-icon">3</span><span><strong>ATOUT France</strong> ведёт официальный реестр туристических операторов и свободных поставщиков услуг (LPS) на национальном уровне Франции.</span></li>
+              <li><span class="check-icon">💳</span><span><strong>МСС-код:</strong> MCC код компании определяется Российскими банками именно как код турагентства. А значит Вам будет начисляться кэшбэк за категорию путешествий от банка, если он предусмотрен</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 27 (СБАЛАНСИРОВАННЫЕ ПРОПОРЦИИ КОЛОНОК, БЕЗ БЕЛЫХ РАМОК) -->
+      <section class="slide" data-slide-id="27" data-title="Отзывы на Trustpilot: 4.8 vs Booking 1.8" data-category="Репутация" data-thumb="images/image46.png">
+        <img data-src="images/image40.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner balanced-2col">
+          <div style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;" class="anim-1">
+            <div class="shot-box">
+              <img data-src="images/image46.png" alt="Travel Advantage Trustpilot 4.8">
+            </div>
+            <div class="shot-box">
+              <img data-src="images/image45.png" alt="Booking.com Trustpilot 1.8">
+            </div>
+          </div>
+          <div class="glass-panel gold-border anim-2" style="display:flex; flex-direction:column; justify-content:center;">
+            <div class="eyebrow">ОТЗЫВЫ</div>
+            <h2 class="slide-h2">Наш рейтинг на Trustpilot <span class="emerald-text">4.8</span></h2>
+            <ul class="check-list">
+              <li><span class="check-icon">★</span><span><strong>Trustpilot</strong> — основана в 2007 году в Дании, это международная платформа для сбора и публикации отзывов о товарах, услугах и компаниях. Она помогает пользователям принимать информированные решения о покупке, а компаниям — улучшать репутацию и взаимодействовать с клиентами.</span></li>
+              <li><span class="check-icon">🌍</span><span><strong>Глобальный охват:</strong> платформа работает более чем в 100 странах мира. Google интегрирует рейтинг на сайте Trustpilot в поисковую выдачу.</span></li>
+              <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">!</span><span><strong>А это рейтинг Букинга для сравнения — 1.8</strong></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 28 -->
+      <section class="slide" data-slide-id="28" data-title="Плати $120 — получай 240 баллов каждый месяц" data-category="Членство / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image47.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-right">
+          <div>
+            <div class="eyebrow anim-1">Удвоение депозита на путешествия</div>
+            <h2 class="slide-h2 anim-1">Плати <span class="gold-text">$120</span> — получай <span class="teal-text">240 баллов</span> на путешествия каждый месяц</h2>
+            <div class="metrics-row anim-2" style="grid-template-columns:repeat(2,1fr); margin-bottom:16px;">
+              <div class="metric-box">
+                <div class="metric-val">$120 / месяц</div>
+                <div class="metric-lbl">Оплата членства</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val teal-text">240 баллов</div>
+                <div class="metric-lbl">Баллы лояльности (1 балл = $1)</div>
+              </div>
+            </div>
+            <div class="glass-panel gold-border anim-3" style="margin-bottom:14px;">
+              <div style="font-size:16px; color:var(--text-muted);">За первый год накопишь:</div>
+              <div style="font-size:clamp(26px,3.1vw,44px); font-weight:800; color:var(--gold); margin:4px 0;">
+                2 880$ = <span data-calc="usd" data-amount="2880">226 800 ₽</span>
+              </div>
+              <div style="font-size:16px;">на путешествия</div>
+            </div>
+            <div class="glass-panel teal-border anim-4">
+              <p style="font-weight:700; font-size:clamp(15px,1.3vw,20px); color:var(--teal);">
+                🎯 За 1 год активного членства можно оплатить Life Experience для всей семьи — только баллами, без доплаты деньгами
+              </p>
+            </div>
+          </div>
+          <div class="portrait-frame anim-3">
+            <img data-src="images/image47.jpg" alt="Путешествия с MWR Life">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 29 (ПЕРЕВЁРСТАН В НАШ СТИЛЬ: СТАНДАРТНАЯ VS ИНВАЙТ СИСТЕМА) -->
+      <section class="slide" data-slide-id="29" data-title="Как это устроено: Стандартная vs Инвайт система" data-category="Модель бизнеса" data-thumb="images/image48.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div class="eyebrow anim-1">Бизнес-модель клуба</div>
+          <h2 class="slide-h2 anim-1">КАК ЭТО <span class="gold-text">УСТРОЕНО:</span></h2>
+
+          <div class="how-layout anim-2">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="system-tier standard">
+                <div style="font-weight:800; font-size:clamp(17px,1.4vw,22px); color:var(--rose);">Стандартная система</div>
+                <div class="flow-chain">
+                  <div class="flow-node">🏛️ Оптовые продавцы</div>
+                  <div style="color:var(--text-dim); font-weight:800;">→</div>
+                  <div class="flow-node" style="border-color:rgba(251,113,133,0.4);">
+                    <div>Booking · Expedia</div>
+                    <div style="font-size:12px; color:var(--text-muted); font-weight:500; margin-top:4px;">Заработные платы · Расходы на рекламу · Большая маржа</div>
+                  </div>
+                  <div style="color:var(--text-dim); font-weight:800;">→</div>
+                  <div class="price-arrow-box up">⬆ ЦЕНА</div>
+                </div>
+              </div>
+
+              <div class="system-tier invite">
+                <div style="font-weight:800; font-size:clamp(17px,1.4vw,22px); color:var(--teal);">С инвайт системой</div>
+                <div class="flow-chain">
+                  <div class="flow-node">🏛️ Оптовые продавцы</div>
+                  <div style="color:var(--teal); font-weight:800;">→</div>
+                  <div class="flow-node" style="border-color:var(--gold); background:rgba(245,196,81,0.12);">
+                    <div class="gold-text" style="font-size:18px; font-weight:800;">Travel ADVANTAGE™</div>
+                    <div style="font-size:12px; color:var(--text-muted); font-weight:500; margin-top:4px;">Прямой доступ к оптовым ценам без рекламных наценок</div>
+                  </div>
+                  <div style="color:var(--teal); font-weight:800;">→</div>
+                  <div class="price-arrow-box down">⬇ ЦЕНА</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel gold-border" style="display:flex; flex-direction:column; justify-content:center;">
+              <p style="font-size:clamp(14px,1.15vw,17px); line-height:1.5; margin-bottom:14px;">
+                <strong>Booking Holdings</strong>, материнская компания Booking.com, потратила <span class="gold-text" style="font-weight:700;">7,3 миллиарда долларов на маркетинг в 2024 году</span>, что составляет 31% от выручки, а в 2023 году эта сумма составляла 6,8 миллиарда долларов.
+              </p>
+              <div style="font-weight:700; color:var(--teal); margin-bottom:8px; font-size:15px;">Детали расходов на маркетинг:</div>
+              <ul class="check-list" style="gap:8px;">
+                <li><span class="check-icon gold-icon">•</span><span><strong>2024 год:</strong> 7,3 млрд долларов</span></li>
+                <li><span class="check-icon gold-icon">•</span><span><strong>2023 год:</strong> 6,8 млрд долларов</span></li>
+                <li><span class="check-icon gold-icon">•</span><span><strong>Процент от выручки:</strong> 31% в 2024 году</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 30 -->
+      <section class="slide" data-slide-id="30" data-title="Кто из вас задумывался об открытии бизнеса?" data-category="Бизнес" data-thumb="images/image48.jpg">
+        <img data-src="images/image48.jpg" alt="" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner" style="max-width:1080px;">
+          <h2 class="slide-h2 anim-1">КТО ИЗ ВАС ЗАДУМЫВАЛСЯ <span class="gold-text">ОБ ОТКРЫТИИ БИЗНЕСА?</span></h2>
+          <p class="lead-text anim-1" style="margin-bottom:18px; font-weight:700;">ЧТО ВАС СДЕРЖИВАЛО ОТ ЕГО ОТКРЫТИЯ?</p>
+          <div class="glass-panel anim-2" style="margin-bottom:18px; border-color:rgba(251,113,133,0.4);">
+            <ul class="check-list">
+              <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">—</span><span style="font-size:clamp(17px,1.5vw,23px);">отсутствие денег для старта</span></li>
+              <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">—</span><span style="font-size:clamp(17px,1.5vw,23px);">отсутствие идей для бизнеса</span></li>
+              <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">—</span><span style="font-size:clamp(17px,1.5vw,23px);">отсутствие опыта и связей</span></li>
+            </ul>
+          </div>
+          <div class="glass-panel teal-border anim-3" style="background:rgba(13,148,136,0.22);">
+            <p style="font-size:clamp(18px,1.6vw,26px); font-weight:700; color:#ffffff;">
+              У нас есть пошаговая система, которая позволит тебе построить <span class="gold-text" style="text-decoration:underline;">успешный бизнес</span>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 31 -->
+      <section class="slide" data-slide-id="31" data-title="Одна мечта — два пути: Резидент vs Амбассадор" data-category="Бизнес" data-thumb="images/image50.jpg">
+        <img data-src="images/image50.jpg" alt="" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div class="eyebrow anim-1">Выбор формата</div>
+          <h2 class="slide-h1 anim-1">Одна мечта — <span class="gold-text">два пути</span></h2>
+          <div class="split-2 anim-2" style="margin-bottom:18px;">
+            <div class="glass-panel teal-border">
+              <h3 class="slide-h2 teal-text" style="font-size:clamp(22px,2.2vw,32px);">РЕЗИДЕНТ КЛУБА</h3>
+              <ul class="check-list">
+                <li><span class="check-icon">✓</span><span>Путешествуй в 2 раза дешевле</span></li>
+                <li><span class="check-icon">✓</span><span>Пользуйся всеми привилегиями</span></li>
+                <li><span class="check-icon">✓</span><span>Экономь на каждой поездке</span></li>
+              </ul>
+            </div>
+            <div class="glass-panel gold-border">
+              <h3 class="slide-h2 gold-text" style="font-size:clamp(22px,2.2vw,32px);">АМБАССАДОР КЛУБА</h3>
+              <ul class="check-list">
+                <li><span class="check-icon gold-icon">★</span><span>Путешествуй бесплатно</span></li>
+                <li><span class="check-icon gold-icon">★</span><span>Зарабатывай на путешествиях</span></li>
+                <li><span class="check-icon gold-icon">★</span><span>Строй пассивный доход</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="glass-panel anim-3" style="text-align:center;">
+            <p style="font-size:clamp(18px,1.5vw,24px); font-weight:700; color:var(--gold-bright);">Какой путь выбираешь ты? 👇</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 32 -->
+      <section class="slide" data-slide-id="32" data-title="Почему именно туризм?" data-category="Рынок" data-thumb="images/image52.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-right">
+          <div>
+            <div class="eyebrow anim-1">Глобальный тренд</div>
+            <h2 class="slide-h2 anim-1">Почему именно <span class="gold-text">туризм?</span></h2>
+            <table class="lux-table anim-2" style="margin-bottom:14px;">
+              <thead>
+                <tr>
+                  <th>Рынок</th>
+                  <th>Объём</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>🌍 Туризм</strong></td><td><strong class="gold-text">$11 трлн/год</strong></td></tr>
+                <tr><td>📚 Онлайн-курсы</td><td>$200 млрд</td></tr>
+                <tr><td>💄 БАДы и косметика</td><td>$150–250 млрд</td></tr>
+              </tbody>
+            </table>
+            <div class="glass-panel teal-border anim-3">
+              <ul class="check-list">
+                <li><span class="check-icon">✈</span><span><strong>1,3 млрд</strong> человек путешествуют ежегодно</span></li>
+                <li><span class="check-icon">🌐</span><span><strong>5 из 10</strong> самых посещаемых сайтов — о путешествиях</span></li>
+                <li><span class="check-icon">❤️</span><span><strong>70%</strong> пользователей сохраняют посты о путешествиях</span></li>
+                <li><span class="check-icon gold-icon">★</span><span><strong>На картах желаний</strong> всегда путешествия, а не шампуни и таблетки</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="portrait-frame anim-3">
+            <img data-src="images/image52.jpg" alt="Дубай отдых">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 33 (ПЕРЕВЁРСТАН В НАШ СТИЛЬ + ИСПРАВЛЕНО «ДУАЛЬНЫЕ БОНУСЫ») -->
+      <section class="slide" data-slide-id="33" data-title="9 видов дохода в MWR Life" data-category="Маркетинг" data-thumb="images/image55.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div style="text-align:center;" class="anim-1">
+            <div class="eyebrow" style="margin:0 auto 10px;">💰 Маркетинг-план</div>
+            <h2 class="slide-h2" style="margin-bottom:4px;">9 видов дохода в <span class="gold-text">MWR Life</span></h2>
+            <p class="gold-text" style="font-family:var(--font-serif); font-style:italic; font-size:clamp(18px,1.7vw,25px);">
+              Активные, командные и пассивные источники
+            </p>
+          </div>
+
+          <div class="income-bento anim-2">
+            <div class="income-col">
+              <div class="income-card">
+                <div style="font-size:26px;">💵</div>
+                <div class="income-card-title">Личные бонусы</div>
+              </div>
+              <div class="income-card pink">
+                <div style="font-size:26px;">📈</div>
+                <div class="income-card-title">Бонусы роста</div>
+              </div>
+              <div class="income-card orange">
+                <div style="font-size:26px;">⚡</div>
+                <div class="income-card-title">Ускоряющие бонусы</div>
+              </div>
+            </div>
+
+            <div class="income-col">
+              <div class="income-card purple">
+                <div style="font-size:26px;">👥</div>
+                <div class="income-card-title">Командные бонусы</div>
+              </div>
+              <div class="income-card">
+                <div style="font-size:26px;">🎁</div>
+                <div class="income-card-title">Доп. вознаграждения</div>
+              </div>
+              <div class="income-card">
+                <div style="font-size:26px;">💎</div>
+                <div class="income-card-title">Дуальные бонусы</div>
+              </div>
+            </div>
+
+            <div class="income-col">
+              <div class="income-card gold-featured" style="flex:2;">
+                <div style="font-size:38px;">☂️</div>
+                <div class="income-card-title gold-text" style="font-size:clamp(22px,2.2vw,34px);">Пассивный доход</div>
+              </div>
+              <div class="income-card" style="flex:1; border-color:var(--border-subtle);">
+                <div class="income-card-title" style="font-style:italic; color:var(--text-muted);">... и другие виды</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="happiness-banner anim-3">
+            💡 Разберём основные — самые важные для старта
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 34 -->
+      <section class="slide" data-slide-id="34" data-title="Таблица рангов и ожидаемый доход в месяц" data-category="Маркетинг / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image55.jpg">
+        <img data-src="images/image55.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <table class="lux-table ranks-table anim-1">
+            <thead>
+              <tr>
+                <th>РАНГ</th>
+                <th>КОЛИЧЕСТВО УЧАСТНИКОВ ELITE TURBO</th>
+                <th>БОНУС РАНГА</th>
+                <th>ОЖИДАЕМЫЙ ДОХОД В МЕСЯЦ (МИНИМАЛЬНЫЙ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Silver / Серебряный</td><td>2 / 1</td><td>—</td><td>120$ = <strong class="gold-text" data-calc="usd" data-amount="120">9 450 ₽</strong></td></tr>
+              <tr><td>Gold / Золотой</td><td>6 / 6</td><td>—</td><td>300$ = <strong class="gold-text" data-calc="usd" data-amount="300">23 625 ₽</strong></td></tr>
+              <tr><td>Platinum / Платиновый</td><td>15 / 15</td><td>300$ = <span class="teal-text" data-calc="usd" data-amount="300">23 625 ₽</span> Life Experience</td><td>450$ = <strong class="gold-text" data-calc="usd" data-amount="450">35 438 ₽</strong></td></tr>
+              <tr><td>Titanium / Титановый</td><td>30 / 30</td><td>Автомобильный бонус</td><td>750$ = <strong class="gold-text" data-calc="usd" data-amount="750">59 063 ₽</strong></td></tr>
+              <tr><td>Jade / Нефритовый</td><td>60 / 60</td><td>Тур на двоих All Inclusive</td><td>1 200$ = <strong class="gold-text" data-calc="usd" data-amount="1200">94 500 ₽</strong></td></tr>
+              <tr><td>Pearl / Жемчужный</td><td>125 / 125</td><td>—</td><td>2 400$ = <strong class="gold-text" data-calc="usd" data-amount="2400">189 000 ₽</strong></td></tr>
+              <tr><td>Emerald / Изумрудный</td><td>250 / 250</td><td>—</td><td>4 500$ = <strong class="gold-text" data-calc="usd" data-amount="4500">354 375 ₽</strong></td></tr>
+              <tr><td>Ruby / Рубиновый</td><td>500 / 500</td><td>5 000$ = <span class="teal-text" data-calc="usd" data-amount="5000">393 750 ₽</span> на CEO Trip</td><td>9 000$ = <strong class="gold-text" data-calc="usd" data-amount="9000">708 750 ₽</strong></td></tr>
+              <tr><td>Sapphire / Сапфировый</td><td>834 / 834</td><td>—</td><td>15 000$ = <strong class="gold-text" data-calc="usd" data-amount="15000">1 181 250 ₽</strong></td></tr>
+              <tr><td>Diamond / Бриллиантовый</td><td>1250 / 1250</td><td>Алмазное путешествие</td><td>22 500$ = <strong class="gold-text" data-calc="usd" data-amount="22500">1 771 875 ₽</strong></td></tr>
+              <tr><td>Double Diamond / Двойной Бриллиант</td><td>1650 / 1650</td><td>—</td><td>30 000$ = <strong class="gold-text" data-calc="usd" data-amount="30000">2 362 500 ₽</strong></td></tr>
+              <tr><td>Triple Diamond / Тройной Бриллиант</td><td>2500 / 2500</td><td>—</td><td>45 000$ = <strong class="gold-text" data-calc="usd" data-amount="45000">3 543 750 ₽</strong></td></tr>
+              <tr><td>Blue Diamond / Синий Бриллиант</td><td>5000 / 5000</td><td>—</td><td>60 000$ = <strong class="gold-text" data-calc="usd" data-amount="60000">4 725 000 ₽</strong></td></tr>
+              <tr><td>Black Diamond / Черный Бриллиант</td><td>10000 / 10000</td><td>Бонус на люксовый автомобиль</td><td>90 000$ = <strong class="gold-text" data-calc="usd" data-amount="90000">7 087 500 ₽</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 35 -->
+      <section class="slide" data-slide-id="35" data-title="MWR Life / Travel Advantage = Elite Turbo (588$)" data-category="Старт / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image54.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-right">
+          <div>
+            <div class="eyebrow anim-1">Пакет амбассадора</div>
+            <h2 class="slide-h2 anim-1">MWR Life / Travel Advantage = <span class="gold-text">Elite Turbo</span></h2>
+            <div class="metrics-row anim-2" style="grid-template-columns:repeat(2,1fr); margin-bottom:14px;">
+              <div class="metric-box">
+                <div class="metric-val">588$* <span style="font-size:17px; color:var(--text-muted);">(<span data-calc="usd" data-amount="588">46 305 ₽</span>)</span></div>
+                <div class="metric-lbl">*из которых $490 (<span data-calc="usd" data-amount="490">38 588 ₽</span>) — откладываются на твой личный счёт для путешествий</div>
+              </div>
+              <div class="metric-box" style="border-color:var(--teal);">
+                <div class="metric-val teal-text">99$ <span style="font-size:17px; color:var(--text-muted);">(<span data-calc="usd" data-amount="99">7 796 ₽</span>)</span></div>
+                <div class="metric-lbl">Итого реальный старт бизнеса</div>
+              </div>
+            </div>
+            <div class="glass-panel gold-border anim-3">
+              <div style="font-weight:800; color:var(--gold); margin-bottom:10px; letter-spacing:0.6px;">ВЫ ПОЛУЧАЕТЕ:</div>
+              <ul class="check-list">
+                <li><span class="check-icon">✓</span><span>собственный накопительный счет на путешествия, где каждый вклад удваивается</span></li>
+                <li><span class="check-icon">✓</span><span>возможность рекомендовать близким и получать за это вознаграждение</span></li>
+                <li><span class="check-icon">✓</span><span>инструменты для развития собственного бизнеса и регулярную поддержку 24/7</span></li>
+                <li><span class="check-icon">✓</span><span>возможность отдыхать в лучших курортах мира по оптовым ценам или полностью бесплатно</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="portrait-frame anim-3">
+            <img data-src="images/image54.jpg" alt="Elite Turbo">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 36 -->
+      <section class="slide" data-slide-id="36" data-title="Как начать зарабатывать уже в первый месяц" data-category="Маркетинг / Расчёт ЦБ" data-has-calc="true" data-thumb="images/image55.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div class="eyebrow anim-1">Пошаговый план</div>
+          <h2 class="slide-h2 anim-1">Как начать зарабатывать <span class="gold-text">уже в первый месяц</span></h2>
+          <div class="priorities-grid anim-2" style="margin-bottom:18px;">
+            <div class="glass-panel teal-border">
+              <div class="priority-num" style="margin-bottom:10px;">1</div>
+              <div style="font-weight:800; font-size:20px; color:var(--teal); margin-bottom:10px;">1 неделя = 3 друга</div>
+              <div style="font-size:15px; color:var(--text-muted);">Бонус быстрого старта</div>
+              <div style="font-weight:700; font-size:19px; margin-bottom:8px;">150$ = <span class="gold-text" data-calc="usd" data-amount="150">11 813 ₽</span></div>
+              <div style="font-size:15px; color:var(--text-muted);">Личный бонус</div>
+              <div style="font-weight:700; font-size:19px;">3*80$ = 240$ = <span class="gold-text" data-calc="usd" data-amount="240">18 900 ₽</span></div>
+            </div>
+            <div class="glass-panel teal-border">
+              <div class="priority-num" style="margin-bottom:10px;">2</div>
+              <div style="font-weight:800; font-size:20px; color:var(--teal); margin-bottom:10px;">2 неделя = 3 друга</div>
+              <div style="font-size:15px; color:var(--text-muted);">Бонус быстрого старта</div>
+              <div style="font-weight:700; font-size:19px; margin-bottom:8px;">150$ = <span class="gold-text" data-calc="usd" data-amount="150">11 813 ₽</span></div>
+              <div style="font-size:15px; color:var(--text-muted);">Личный бонус</div>
+              <div style="font-weight:700; font-size:19px;">240$ = <span class="gold-text" data-calc="usd" data-amount="240">18 900 ₽</span></div>
+            </div>
+            <div class="glass-panel teal-border">
+              <div class="priority-num" style="margin-bottom:10px;">3</div>
+              <div style="font-weight:800; font-size:20px; color:var(--teal); margin-bottom:10px;">3 неделя = 3 друга</div>
+              <div style="font-size:15px; color:var(--text-muted);">Бонус быстрого старта</div>
+              <div style="font-weight:700; font-size:19px; margin-bottom:8px;">150$ = <span class="gold-text" data-calc="usd" data-amount="150">11 813 ₽</span></div>
+              <div style="font-size:15px; color:var(--text-muted);">Личный бонус</div>
+              <div style="font-weight:700; font-size:19px;">240$ = <span class="gold-text" data-calc="usd" data-amount="240">18 900 ₽</span></div>
+            </div>
+          </div>
+          <div class="glass-panel gold-border anim-3" style="text-align:center;">
+            <div style="font-size:17px; color:var(--text-muted);">Итого за 3 недели:</div>
+            <div style="font-size:clamp(28px,3.3vw,48px); font-weight:800; color:var(--gold); margin-top:4px;">
+              1 170$ = <span data-calc="usd" data-amount="1170">92 138 ₽</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 37 -->
+      <section class="slide" data-slide-id="37" data-title="Добро пожаловать в X-Life «Умножая жизнь»" data-category="Команда" data-thumb="images/image56.jpg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-right">
+          <div>
+            <div class="eyebrow anim-1">Система обучения</div>
+            <h2 class="slide-h2 anim-1">Добро пожаловать в <span class="gold-text">X-Life</span> «Умножая жизнь»</h2>
+            <div class="priorities-grid anim-2" style="grid-template-columns:repeat(2,1fr);">
+              <div class="glass-panel" style="padding:16px;">
+                <strong class="gold-text" style="font-size:17px;">🌍 Международная поддержка</strong>
+                <div style="font-size:15px; color:var(--text-muted); margin-top:4px;">опытных наставников</div>
+              </div>
+              <div class="glass-panel" style="padding:16px;">
+                <strong class="gold-text" style="font-size:17px;">📚 Безлимитное обучение</strong>
+                <div style="font-size:15px; color:var(--text-muted); margin-top:4px;">по бизнесу и жизни</div>
+              </div>
+              <div class="glass-panel" style="padding:16px;">
+                <strong class="teal-text" style="font-size:17px;">💻 Еженедельные Zoom-сессии</strong>
+                <div style="font-size:15px; color:var(--text-muted); margin-top:4px;">с лидерами команды</div>
+              </div>
+              <div class="glass-panel" style="padding:16px;">
+                <strong class="teal-text" style="font-size:17px;">✨ Закрытые события</strong>
+                <div style="font-size:15px; color:var(--text-muted); margin-top:4px;">онлайн и офлайн</div>
+              </div>
+              <div class="glass-panel" style="padding:16px;">
+                <strong class="gold-text" style="font-size:17px;">📱 Платформа в Telegram</strong>
+                <div style="font-size:15px; color:var(--text-muted); margin-top:4px;">удобное обучение</div>
+              </div>
+              <div class="glass-panel" style="padding:16px;">
+                <strong class="gold-text" style="font-size:17px;">🚀 Пошаговая технология</strong>
+                <div style="font-size:15px; color:var(--text-muted); margin-top:4px;">для быстрого старта</div>
+              </div>
+            </div>
+          </div>
+          <div class="portrait-frame anim-3">
+            <img data-src="images/image56.jpg" alt="Команда X-Life в Стамбуле">
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 38 (БЕЗ БЕЛЫХ РАМОК ВОКРУГ СКРИНА) -->
+      <section class="slide" data-slide-id="38" data-title="Рейтинг доверия MWR Life — AAA+ (Business For Home)" data-category="Репутация" data-thumb="images/image57.jpg">
+        <img data-src="images/image40.jpg" alt="" class="slide-bg">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner split-photo-left">
+          <div class="portrait-frame anim-1">
+            <img data-src="images/image57.jpg" alt="Business Grade AAA+ MWR Life">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px;" class="anim-2">
+            <div class="eyebrow">РЕЙТИНГ ДОВЕРИЯ</div>
+            <div class="shot-box">
+              <img data-src="images/image59.png" alt="Бизнес-класс AAA+ Йони Ашуров">
+            </div>
+            <div class="glass-panel gold-border">
+              <h3 style="font-size:clamp(18px,1.5vw,23px); color:var(--gold); margin-bottom:8px;">Рейтинг доверия MWR Life - AAA+ по версии Business For Home</h3>
+              <p style="font-size:clamp(14px,1.15vw,17px); color:var(--text-muted); line-height:1.52;">
+                <strong>Business For Home</strong> — это онлайн-портал и приложение, проект был запущен в 2007 году. В мире сетевого маркетинга считается самым авторитетным источником информации, точно также как финансово-экономический журнал “Forbes” в мире бизнеса.<br>
+                На портале можно найти данные о выручке компаний, топ-исполнителях, статьях и классификации. Business For Home составляет списки ведущих сетевых компаний мира, оценивает их по различным критериям. Оценка <strong class="emerald-text">“ААА+”</strong> является самым высоким рейтингом доверия, которое может получить сетевая компания.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 39 -->
+      <section class="slide" data-slide-id="39" data-title="Какой риск?" data-category="Возражения" data-thumb="images/image58.jpg">
+        <img data-src="images/image58.jpg" alt="" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner" style="max-width:1040px;">
+          <div class="eyebrow anim-1">Честный ответ</div>
+          <h2 class="slide-h1 anim-1">Какой <span class="gold-text">риск?</span></h2>
+          <p class="lead-text anim-2" style="margin-bottom:18px;">
+            Самое страшное, что может с тобой случиться — <strong>ты просто съездишь интереснее и дешевле.</strong>
+          </p>
+          <div class="glass-panel gold-border anim-3" style="margin-bottom:14px;">
+            <div style="font-weight:700; color:var(--gold); margin-bottom:10px; font-size:18px;">Основные риски:</div>
+            <ul class="check-list">
+              <li><span class="check-icon gold-icon">🏖️</span><span style="font-size:clamp(17px,1.45vw,22px);">Сгореть на пляже или яхте</span></li>
+              <li><span class="check-icon gold-icon">🍽️</span><span style="font-size:clamp(17px,1.45vw,22px);">Поправиться на all-inclusive</span></li>
+            </ul>
+          </div>
+          <div class="glass-panel teal-border anim-4" style="font-size:clamp(16px,1.35vw,21px);">
+            <strong class="teal-text">В ОСТАЛЬНОМ:</strong> Только новые возможности, путешествия и яркая жизнь.
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 40 -->
+      <section class="slide" data-slide-id="40" data-title="Все приоритеты можно осуществить с MWR Life" data-category="Итоги" data-thumb="images/image3.jpg">
+        <img data-src="images/image3.jpg" alt="" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner">
+          <div class="eyebrow anim-1">Твои цели</div>
+          <h2 class="slide-h2 anim-1">Какие из этих <span class="gold-text">приоритетов</span> больше всего важны для тебя?</h2>
+          <div class="priorities-grid anim-2">
+            <div class="priority-item"><span class="priority-num">1</span><span>Дополнительный доход</span></div>
+            <div class="priority-item"><span class="priority-num">2</span><span>Финансовая свобода</span></div>
+            <div class="priority-item"><span class="priority-num">3</span><span>Стать собственником бизнеса</span></div>
+            <div class="priority-item"><span class="priority-num">4</span><span>Свободное время</span></div>
+            <div class="priority-item"><span class="priority-num">5</span><span>Путешествия</span></div>
+            <div class="priority-item"><span class="priority-num">6</span><span>Саморазвитие</span></div>
+            <div class="priority-item"><span class="priority-num">7</span><span>Помощь другим / близким</span></div>
+            <div class="priority-item"><span class="priority-num">8</span><span>Качественное окружение</span></div>
+            <div class="priority-item"><span class="priority-num">9</span><span>Пассивный доход (пенсия)</span></div>
+          </div>
+          <div class="glass-panel gold-border anim-3" style="text-align:center;">
+            <p style="font-size:clamp(18px,1.5vw,24px); font-weight:800; color:var(--gold-bright);">
+              ВСЕ ЭТО МОЖНО ОСУЩЕСТВИТЬ С MWR Life
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 41 -->
+      <section class="slide" data-slide-id="41" data-title="Сколько возможностей уже прошло мимо?" data-category="Мотивация" data-thumb="images/image60.jpg">
+        <img data-src="images/image60.jpg" alt="" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner" style="max-width:1040px;">
+          <div class="eyebrow anim-1">Упущенные возможности</div>
+          <h2 class="slide-h1 anim-1">Сколько возможностей <span class="gold-text">уже прошло мимо?</span></h2>
+          <div class="glass-panel anim-2" style="margin-bottom:16px;">
+            <ul class="check-list">
+              <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">✕</span><span>Биткоин по $0,15 — не купил</span></li>
+              <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">✕</span><span>Маркетплейсы на старте — не зашёл</span></li>
+              <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">✕</span><span>Блогерство в начале — не начал</span></li>
+              <li><span class="check-icon" style="border-color:var(--rose); color:var(--rose);">✕</span><span>Нейросети первым — не использовал</span></li>
+            </ul>
+          </div>
+          <div class="glass-panel gold-border anim-3">
+            <div style="font-size:clamp(19px,1.6vw,25px); font-weight:800; color:var(--teal); margin-bottom:6px;">Тренд — умные путешествия</div>
+            <div style="font-size:clamp(16px,1.35vw,21px); font-weight:700; color:var(--gold-bright);">🔥 Постсоветское пространство только открывается. Ты можешь быть в числе первых.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 42 -->
+      <section class="slide" data-slide-id="42" data-title="Всё, что тебе нужно — это чемодан и мечта" data-category="Финал" data-thumb="images/image61.jpg">
+        <img data-src="images/image61.jpg" alt="" class="slide-bg bright">
+        <div class="slide-vignette"></div>
+        <div class="slide-inner" style="max-width:1080px;">
+          <div class="eyebrow anim-1">Начни прямо сейчас</div>
+          <h1 class="slide-h1 anim-1">Всё, что тебе нужно — это <span class="gold-text">чемодан и мечта</span></h1>
+          <div class="metrics-row anim-2" style="margin-bottom:16px;">
+            <div class="metric-box"><div class="metric-val" style="font-size:20px;">Путешествуй</div><div class="metric-lbl">и зарабатывай</div></div>
+            <div class="metric-box"><div class="metric-val teal-text" style="font-size:20px;">Стань амбассадором</div><div class="metric-lbl">клуба</div></div>
+            <div class="metric-box"><div class="metric-val" style="font-size:20px;">Строй</div><div class="metric-lbl">пассивный доход</div></div>
+          </div>
+          <div class="glass-panel gold-border anim-3" style="margin-bottom:14px;">
+            <p style="font-size:clamp(17px,1.4vw,22px); font-weight:700; color:var(--gold-bright); margin-bottom:6px;">
+              Старт от $588 (из них $490 — сразу отложатся на путешествия)
+            </p>
+            <p style="font-size:clamp(15px,1.25vw,19px); color:var(--text-muted);">
+              Если ты продолжаешь делать то, что делаешь — это приведёт тебя к жизни мечты?
+            </p>
+          </div>
+          <div class="glass-panel teal-border anim-4" style="text-align:center;">
+            <div style="font-size:clamp(18px,1.5vw,23px); font-weight:800; color:var(--teal); margin-bottom:6px;">👇 Напиши человеку, который тебя пригласил</div>
+            <div style="font-family:var(--font-serif); font-style:italic; font-size:clamp(17px,1.4vw,22px); color:#fff;">
+              Скажи себе: «Мне можно. Я разрешаю себе счастливое и изобильное будущее.»
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
